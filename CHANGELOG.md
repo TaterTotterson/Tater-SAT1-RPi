@@ -1,3 +1,10 @@
+# 0.1.23
+
+- Update both satellite-only and Tater Embedded images to Linux Satellite 1.2.3, pinned to its published release commit. Include the new child/teen/adult Hey Tater MWW/OWW/NanoWakeWord/boundary bundle and matching calibration.
+- Add negotiated version 3 wake-audio streaming, prioritizing STT verification before optional idle-only trainer collection. Preserve original wake timestamps, cancel stale transfers on reconnect and retain legacy fallback.
+- Add the shared wake-audio installation check and expand runtime/source regression coverage for both image flavors.
+- Retain Tater 3.0.9, unity microphone input volume, the Pi audio watchdog, physical setup recovery and the checksum-pinned XMOS 1.2.0-dev.13 audio firmware.
+
 # 0.1.21
 
 - Fix missed wake words caused by the legacy PulseAudio microphone boost

@@ -109,6 +109,33 @@ class SharedRuntimeTests(unittest.IsolatedAsyncioTestCase):
         self.device._pipeline_active = True
         self.assertTrue(proxy.should_pause())
 
+    async def test_shared_recording_and_sat1_ota_keep_platform_features(self):
+        if self.client.capabilities.get("wake_audio_streaming_version", 0) < 3:
+            if os.getenv("TATER_REQUIRE_WAKE_AUDIO_STREAMING") == "1":
+                self.fail("Publish/adopt the shared Linux runtime with streaming version 3")
+            self.skipTest("production source pin predates the shared wake-audio rollout")
+        import asyncio
+        self.client._loop = asyncio.get_running_loop()
+        self.client._connected = True
+        self.client._wake_stream_version = 3
+        self.device.state.native_settings = {"wake_verifier_mode": "observe", "wake_verifier_window_ms": 1000,
+                                             "capture_wake_audio": True}
+        self.device.handle_audio(b"\x01\x02" * 48000)
+        self.device.wakeup(SimpleNamespace(wake_word="hey tater"))
+        self.device.handle_audio(b"\x03\x04" * 16000)
+        await asyncio.sleep(0)
+        self.assertEqual(len(self.client._wake_streams), 1)
+        recording = self.client._wake_streams[0].recording
+        self.assertEqual(recording.verification(), b"\x01\x02" * 16000)
+        self.assertEqual(recording.pcm, b"\x01\x02" * 48000)
+        self.assertTrue(self.device.state.tater_playback_reference_aec)
+        self.assertTrue(self.client.capabilities["barge_in"])
+        self.client._sat1_ota.task = SimpleNamespace(done=lambda: False)
+        try:
+            self.assertFalse(self.client._wake_training_idle())
+        finally:
+            self.client._sat1_ota.task = None
+
     async def test_bundled_boundary_model_runs(self):
         import linux_voice_assistant
         from linux_voice_assistant.wake_boundary import WakeBoundaryModel

@@ -55,6 +55,14 @@ def ota_client_class() -> type[Any]:
             task = getattr(ota, "task", None)
             return task is not None and not task.done()
 
+        def _wake_training_idle(self) -> bool:
+            # Appliance OTA is owned here; generic audio transfer stays shared.
+            if self._sat1_ota_active():
+                import time
+                self._wake_idle_since = time.monotonic()
+                return False
+            return super()._wake_training_idle()
+
         def _ble_should_pause(self) -> bool:
             if super()._ble_should_pause():
                 return True

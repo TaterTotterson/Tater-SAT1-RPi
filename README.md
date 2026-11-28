@@ -117,3 +117,29 @@ to build your own image.
 
 Licensed under [GNU AGPL v3](LICENSE). The Tater name and logo are covered by
 the [Tater Trademark Policy](TRADEMARKS.md).
+
+### Shared wake audio rollout
+
+The shared Linux runtime now retains verification audio at the original wake
+rather than at a later callback, and uses one recording on the authenticated
+WebSocket for optional wake/close-miss collection and STT. The controller or
+bridge must negotiate streaming version 3. Existing controllers retain TWV1
+verification. SAT1 keeps its XMOS AEC, Sendspin, barge-in and command buffering;
+its adapter also pauses optional trainer audio during appliance OTA.
+
+`upstreams.toml` still pins the published Linux release preceding this change.
+After publishing the shared runtime, update its release tag and exact commit
+in that file. Standalone images also need a Tater release with TWA3 support;
+satellite images can pair with an updated external Tater or bridge.
+No wake implementation is copied into the SAT1 adapter.
+
+Before release, test the local checkout (use a Python environment with the
+shared runtime and SAT1 test dependencies):
+
+```sh
+python scripts/check-shared-wake-audio.py --source ../Tater-Linux-Voice-Assistant
+```
+
+A development image can use `SATELLITE_SOURCE_DIR` and, for standalone builds,
+`TATER_SOURCE_DIR` to select the updated local checkouts. Published images must
+advance the immutable pins after those sources are published and tested.
