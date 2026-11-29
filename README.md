@@ -89,9 +89,17 @@ After pairing, manage voice settings, wake words, name, room, and volume from
   press for five seconds to forget Wi-Fi/pairing and reopen the setup hotspot.
 - **Shared settings:** manage wake words, volume, name, and room from Tater or
   the Home Assistant bridge.
-- **Bluetooth:** on-demand discovery and connections for compatible devices.
+- **Bluetooth:** on-demand discovery, optional continuous listening, and connections for compatible devices.
 
 ## Updates
+
+Continuous Bluetooth scanning is **off by default**. In Tater's global satellite
+settings or the Home Assistant bridge's Voice Defaults, enable **Continuous
+Bluetooth scanning** to receive ongoing BLE sensor broadcasts. Each capable
+satellite can choose **Use global setting**, **On**, or **Off**. Scanning pauses
+during voice activity. Turning it off preserves active GATT connections and
+manual discovery. This does not restore Tater room presence or movement tracking;
+HA integrations can consume the forwarded advertisements independently.
 
 Releases include flashable images and signed appliance updates. In Tater,
 use the connected satellite's firmware update action. Updates preserve Wi-Fi,

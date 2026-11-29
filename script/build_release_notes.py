@@ -11,6 +11,12 @@ import subprocess
 RELEASE_REPO = "TaterTotterson/Tater-SAT1-RPi"
 _TAG = re.compile(r"^v[0-9][A-Za-z0-9._+-]{0,126}$")
 RELEASE_HIGHLIGHTS = {
+    "v0.1.24": (
+        "Update both image flavors to the published Linux Satellite 1.2.4 source, restoring optional continuous Bluetooth scanning off by default.",
+        "Pause scanning during voice activity and preserve manual discovery, active GATT links and saved bonds. Keep Tater room presence and movement tracking removed.",
+        "Update Tater Embedded to Tater 3.0.14, with global scanning defaults, per-satellite Use global / On / Off overrides and original Atom Echo OTA/USB recovery support.",
+        "Retain the current wake models, XMOS 1.2.0-dev.13, unity microphone input volume, audio watchdog and signed appliance rollback. Physical Bluetooth coverage and voice-latency testing remain pending.",
+    ),
     "v0.1.23": (
         'Update both satellite-only and Tater Embedded images to Linux Satellite 1.2.3, pinned to its published release commit. Include the new child/teen/adult Hey Tater MWW/OWW/NanoWakeWord/boundary bundle and matching calibration.',
         'Add negotiated version 3 wake-audio streaming, prioritizing STT verification before optional idle-only trainer collection. Preserve original wake timestamps, cancel stale transfers on reconnect and retain legacy fallback.',

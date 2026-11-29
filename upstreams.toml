@@ -1,7 +1,7 @@
 [tater]
 url = "https://github.com/TaterTotterson/Tater.git"
-reference = "v3.0.9"
-reference_revision = "6c43d6c3bbb22854455bf437cf7da53d752c8173"
+reference = "v3.0.14"
+reference_revision = "8dc3c0e92f0205ac96f9261418d4a761db3e7a22"
 update_policy = "pinned_release"
 role = "Full Tater server, TaterOS, Hydra, Verbas, integrations, and native satellite API"
 
@@ -12,8 +12,8 @@ role = "Primary reference for bundling full Tater with a loopback native satelli
 
 [linux_satellite]
 url = "https://github.com/TaterTotterson/Tater-Linux-Satellite.git"
-reference = "v1.2.3"
-reference_revision = "fa49d8f9710fd347180ca62e9dbf86935b199b9a"
+reference = "v1.2.4"
+reference_revision = "be2927a888d052ccf7af1c8c794dea24f3803d93"
 role = "Shared wake profiles, boundary inference, ONNX wake engines, Sendspin and speech ducking, on-demand Bluetooth proxy, live identity/settings, timers, and native satellite transport"
 
 [thirdreality_firmware]

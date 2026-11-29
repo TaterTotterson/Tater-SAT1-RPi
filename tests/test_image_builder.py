@@ -29,7 +29,7 @@ class ImageBuilderTests(unittest.TestCase):
         self.assertIn("sat1_release=v0.1.4", completed.stdout)
         self.assertIn("image_flavor=standalone", completed.stdout)
         self.assertIn(
-            "tater_revision=v3.0.9:6c43d6c3bbb22854455bf437cf7da53d752c8173",
+            "tater_revision=v3.0.14:8dc3c0e92f0205ac96f9261418d4a761db3e7a22",
             completed.stdout,
         )
         self.assertIn("tater_update_policy=pinned_release", completed.stdout)

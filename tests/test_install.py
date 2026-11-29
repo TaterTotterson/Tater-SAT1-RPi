@@ -20,8 +20,8 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         output = completed.stdout
         self.assertIn("git clone https://github.com/TaterTotterson/Tater.git /opt/tater/app", output)
-        self.assertIn("checkout --detach 6c43d6c3bbb22854455bf437cf7da53d752c8173", output)
-        self.assertIn("fa49d8f9710fd347180ca62e9dbf86935b199b9a", output)
+        self.assertIn("checkout --detach 8dc3c0e92f0205ac96f9261418d4a761db3e7a22", output)
+        self.assertIn("be2927a888d052ccf7af1c8c794dea24f3803d93", output)
         self.assertIn("TATER_SETUP_INSTALL_SYSTEM_DEPS=1", output)
         self.assertIn("TATER_SETUP_REQUIRE_LOCAL_LLM=0", output)
         self.assertIn("setup_tater.sh edge", output)

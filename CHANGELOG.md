@@ -1,3 +1,13 @@
+# 0.1.24
+
+- Restore opt-in continuous Bluetooth advertisement scanning, off by default,
+  with voice-activity pauses and preserved manual discovery/GATT connections.
+- Update both image flavors to Linux Satellite 1.2.4 using its published source pin.
+- Update Tater Embedded to Tater 3.0.14, including the global scanning default,
+  per-satellite overrides and original Atom Echo firmware/recovery support.
+- Retain the current XMOS audio firmware, wake models, audio watchdog and signed
+  appliance rollback. Physical BLE coverage/voice-latency testing remains pending.
+
 # 0.1.23
 
 - Update both satellite-only and Tater Embedded images to Linux Satellite 1.2.3, pinned to its published release commit. Include the new child/teen/adult Hey Tater MWW/OWW/NanoWakeWord/boundary bundle and matching calibration.
